@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JPARQ+</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2b3440">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef0f3;color:#222;min-height:100vh}
+header{background:#2b3440;color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:9px}
+header h1{margin:0;font-size:20px;letter-spacing:.5px}header small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+main{max-width:620px;margin:0 auto;padding:18px 14px 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.app{display:flex;flex-direction:column;align-items:center;text-align:center}
+.app>a.ic{display:block;width:100%;aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.22);background:#ccc;position:relative}
+.app>a.ic:active{transform:scale(.96)}
+.app img{width:100%;height:100%;display:block;object-fit:cover}
+.app .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;padding:4px}
+.app .nm{font-size:12px;font-weight:600;margin-top:7px}
+.app .gd{margin-top:5px;font-size:11px;color:#444;text-decoration:none;border:1px solid #b8bec7;border-radius:12px;padding:3px 10px;background:#fff}
+.app .gd:active{background:#e1e5ea}
+.note{margin:22px 4px 0;font-size:12px;color:#555;line-height:1.5;background:#fff;border-radius:10px;padding:10px 12px}
+footer{text-align:center;font-size:11px;color:#888;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.grid{gap:22px 18px}.app .nm{font-size:13px}}
+</style></head><body>
+<header><img src="icon-192.png" alt=""><div><h1>JPARQ+</h1><small>Aplicaciones de trabajo</small></div></header>
+<main><div class="grid" id="g"></div>
+<div class="note">Cada aplicación es independiente: guarda sus propios datos, su carpeta de Word y sus copias de seguridad. Este lanzador solo las abre y enlaza sus guías de uso.</div></main>
+<footer>JPARQ+ · versión 1.0 · © 2026 Javier Peña Alcalde</footer>
+<script>
+const APPS=[
+ {n:'ACTAS',r:'../actas/',c:'#2f6fb0'},
+ {n:'IEE',r:'../IEE/',c:'#e8812b'},
+ {n:'CEE',r:'../CEE/',c:'#2d7a4d'},
+ {n:'PATOLOGÍA',r:'../PATOLOGIA/',c:'#8a1f3a'},
+ {n:'CROQUIS',r:'../CROQUIS/',c:'#6b7a8f'},
+ {n:'PLANOS',r:'../PLANOS/',c:'#d6568f'},
+ {n:'VISITAS',r:'../VISITAS/',c:'#c4302b'}
+];
+const g=document.getElementById('g');
+APPS.forEach(a=>{
+  const d=document.createElement('div');d.className='app';
+  const l=document.createElement('a');l.className='ic';l.href=a.r+'index.html';l.setAttribute('aria-label',a.n);
+  l.style.background=a.c;
+  const fb=document.createElement('div');fb.className='fb';fb.textContent=a.n;l.appendChild(fb);
+  const im=new Image();im.alt=a.n;im.onload=()=>{fb.remove();l.appendChild(im)};im.src=a.r+'icon-192.png';
+  const nm=document.createElement('div');nm.className='nm';nm.textContent=a.n;
+  const gd=document.createElement('a');gd.className='gd';gd.href=a.r+'guia.pdf';gd.target='_blank';gd.rel='noopener';gd.textContent='📖 Guía';
+  d.append(l,nm,gd);g.appendChild(d)});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
