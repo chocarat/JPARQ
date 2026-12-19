@@ -25,7 +25,7 @@ footer{text-align:center;font-size:11px;color:#888;padding:14px 0 calc(18px + en
 <header><img src="icon-192.png" alt=""><div><h1>JPARQ+</h1><small>Aplicaciones de trabajo</small></div></header>
 <main><div class="grid" id="g"></div>
 <div class="note">Cada aplicación es independiente: guarda sus propios datos, su carpeta de Word y sus copias de seguridad. Este lanzador solo las abre y enlaza sus guías de uso.</div></main>
-<footer>JPARQ+ · versión 1.0 · © 2026 Javier Peña Alcalde</footer>
+<footer>JPARQ+ · versión 1.1 · © 2026 Javier Peña Alcalde</footer>
 <script>
 const APPS=[
  {n:'ACTAS',r:'../ACTAS/',c:'#2f6fb0'},
@@ -34,7 +34,8 @@ const APPS=[
  {n:'PATOLOGÍA',r:'../PATOLOGIA/',c:'#8a1f3a'},
  {n:'CROQUIS',r:'../CROQUIS/',c:'#6b7a8f'},
  {n:'PLANOS',r:'../PLANOS/',c:'#d6568f'},
- {n:'VISITAS',r:'../VISITAS/',c:'#c4302b'}
+ {n:'VISITAS',r:'../VISITAS/',c:'#c4302b'},
+ {n:'SEGURIDAD',r:'../SEGURIDAD/',c:'#00acc1',sinGuia:true}
 ];
 const g=document.getElementById('g');
 APPS.forEach(a=>{
@@ -45,6 +46,6 @@ APPS.forEach(a=>{
   const im=new Image();im.alt=a.n;im.onload=()=>{fb.remove();l.appendChild(im)};im.src=a.r+'icon-192.png';
   const nm=document.createElement('div');nm.className='nm';nm.textContent=a.n;
   const gd=document.createElement('a');gd.className='gd';gd.href=a.r+'guia.pdf';gd.target='_blank';gd.rel='noopener';gd.textContent='📖 Guía';
-  d.append(l,nm,gd);g.appendChild(d)});
+  if(a.sinGuia)d.append(l,nm);else d.append(l,nm,gd);g.appendChild(d)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
